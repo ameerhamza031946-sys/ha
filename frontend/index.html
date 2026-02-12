@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern full-stack web application with beautiful UI and seamless backend integration">
+    <title>Task Manager - Modern Full-Stack App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <div class="logo-icon">✨</div>
+                <h1>Task Manager</h1>
+            </div>
+            <div class="header-subtitle">Full-Stack Web Application</div>
+        </header>
+
+        <main class="main-content">
+            <section class="add-item-section">
+                <div class="glass-card">
+                    <h2>Add New Task</h2>
+                    <form id="item-form" class="item-form">
+                        <div class="form-group">
+                            <label for="title-input">Task Title</label>
+                            <input 
+                                type="text" 
+                                id="title-input" 
+                                class="form-input" 
+                                placeholder="Enter task title..."
+                                required
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label for="description-input">Description</label>
+                            <textarea 
+                                id="description-input" 
+                                class="form-input form-textarea" 
+                                placeholder="Enter task description..."
+                                rows="3"
+                            ></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="submit-button">
+                            <span class="btn-icon">+</span>
+                            <span>Add Task</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="items-section">
+                <div class="section-header">
+                    <h2>Your Tasks</h2>
+                    <div class="item-count" id="item-count">0 tasks</div>
+                </div>
+                <div id="items-container" class="items-container">
+                    <div class="loading-state" id="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading tasks...</p>
+                    </div>
+                </div>
+                <div id="error-state" class="error-state hidden">
+                    <div class="error-icon">⚠️</div>
+                    <p>Failed to load tasks. Please check if the server is running.</p>
+                    <button class="btn btn-secondary" id="retry-button">Retry</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Built with Node.js + Express + Vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
